@@ -1,0 +1,20 @@
+{
+  "name": "viem_extend_experiment",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "build:run": "npm run build && npm run start"
+  },
+  "dependencies": {
+    "viem": "^2.46.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
