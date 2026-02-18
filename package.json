@@ -1,20 +1,41 @@
 {
   "name": "viem_extend_experiment",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "type": "module",
-  "description": "",
-  "main": "dist/index.js",
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc --watch",
-    "build:run": "npm run build && npm run start"
+  "description": "EIP-1898 action extensions for viem public clients.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
-  "dependencies": {
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "viem",
+    "ethereum",
+    "eip-1898",
+    "rpc"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test test/**/*.test.mjs",
+    "test:types": "tsc -p tsconfig.type-tests.json --noEmit",
+    "example:basic": "npm run build && node examples/basic.mjs",
+    "prepublishOnly": "npm run clean && npm run build && npm run test && npm run test:types"
+  },
+  "peerDependencies": {
     "viem": "^2.46.1"
   },
   "devDependencies": {
+    "viem": "^2.46.1",
     "typescript": "^5.5.3"
-  },
-  "private": true
+  }
 }
